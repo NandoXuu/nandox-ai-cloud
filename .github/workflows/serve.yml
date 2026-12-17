@@ -1,0 +1,49 @@
+name: Nandox AI Cloud
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_repo:
+        description: Repositório do modelo no Hugging Face
+        default: Qwen/Qwen2.5-3B-Instruct-GGUF
+      model_file:
+        description: Arquivo GGUF
+        default: qwen2.5-3b-instruct-q4_k_m.gguf
+      ctx:
+        description: Tamanho do contexto (dividido entre as requisições paralelas)
+        default: "8192"
+      parallel:
+        description: Requisições paralelas
+        default: "1"
+      auto_restart:
+        description: Iniciar uma nova execução quando as 6h acabarem
+        type: boolean
+        default: false
+
+concurrency:
+  group: nandox-ai-cloud
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  serve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+      MODEL_REPO: ${{ inputs.model_repo }}
+      MODEL_FILE: ${{ inputs.model_file }}
+      CTX: ${{ inputs.ctx }}
+      PARALLEL: ${{ inputs.parallel }}
+      AUTO_RESTART: ${{ inputs.auto_restart }}
+      BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: ./serve.sh

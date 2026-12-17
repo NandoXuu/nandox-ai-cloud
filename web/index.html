@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b100e" />
+  <title>Nandox AI Cloud</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nandox AI Cloud - início">
+      <span class="brand-mark">N</span>
+      <span>Nandox <b>AI Cloud</b></span>
+    </a>
+    <div class="header-actions">
+      <span class="status"><i></i><span id="statusText">Conectando…</span></span>
+      <button class="icon-btn" id="settingsBtn" aria-label="Configurações" title="Configurações">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/><path d="m19.4 13.8 1.1 1.9-2 2-1.9-1.1a7.8 7.8 0 0 1-1.7.7l-.5 2.2h-2.8l-.5-2.2a7.8 7.8 0 0 1-1.7-.7l-1.9 1.1-2-2 1.1-1.9a7.8 7.8 0 0 1-.7-1.7L2.2 11.6V8.8l2.2-.5a7.8 7.8 0 0 1 .7-1.7L4 4.7l2-2 1.9 1.1a7.8 7.8 0 0 1 1.7-.7L10.1.9h2.8l.5 2.2a7.8 7.8 0 0 1 1.7.7L17 2.7l2 2-1.1 1.9a7.8 7.8 0 0 1 .7 1.7l2.2.5v2.8l-2.2.5a7.8 7.8 0 0 1-.7 1.7Z" transform="translate(1 1) scale(.92)"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Nandox <span>AI Cloud</span></h1>
+        <p>Sua IA, do seu jeito.</p>
+        <div class="hero-line"><span></span><b>///</b></div>
+      </div>
+      <div class="hero-symbol" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="big-n">N</div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="api-card">
+      <div class="card-heading">
+        <div class="key-tile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="8.5" r="5.2"/><path d="m11.8 12.2-8.3 8.3v-4l2-2v-2h2l2-2"/></svg>
+        </div>
+        <div>
+          <h2>Acesso à API</h2>
+          <p>Configure suas opções e gere sua chave para usar a API.</p>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button class="action-card" id="configBtn">
+          <span class="action-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19 13.5 1.2 1.8-1.8 1.8-1.8-1.1c-.5.3-1 .5-1.6.7l-.5 2.1H10l-.5-2.1c-.6-.2-1.1-.4-1.6-.7L6.1 17 4.3 15.2l1.1-1.8c-.3-.5-.5-1-.7-1.6l-2.1-.5V8.8l2.1-.5c.2-.6.4-1.1.7-1.6L4.3 4.9l1.8-1.8 1.8 1.1c.5-.3 1-.5 1.6-.7L10 1.4h2.5l.5 2.1c.6.2 1.1.4 1.6.7l1.8-1.1 1.8 1.8-1.1 1.8c.3.5.5 1 .7 1.6l2.1.5v2.5l-2.1.5c-.2.6-.4 1.1-.7 1.6Z"/></svg>
+          </span>
+          <span class="action-text"><strong>Configurações</strong><small>Defina limites e permissões</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="action-card" id="limitBtn">
+          <span class="action-icon shield">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+          </span>
+          <span class="action-text"><strong>Limite de Requisições</strong><small id="limitSummary">Ex.: 60 chamadas por minuto</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="action-card wide" id="modelBtn">
+          <span class="action-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+          </span>
+          <span class="action-text"><strong>Modelo e parâmetros</strong><small id="modelSummary">Prompt do sistema, temperatura, top-p e mais</small></span>
+          <span class="chevron">›</span>
+        </button>
+      </div>
+
+      <button class="generate-btn" id="generateBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="8.5" r="5.2"/><path d="m11.8 12.2-8.3 8.3v-4l2-2v-2h2l2-2"/></svg>
+        <span>Gerar Chave API</span>
+      </button>
+      <p class="helper"><span>ⓘ</span> Use sua chave para acessar a IA via API.</p>
+      <div class="key-result hidden" id="keyResult">
+        <div><strong>Sua chave de API</strong><small id="baseUrl"></small></div>
+        <code id="apiKeyText"></code>
+        <button class="copy-btn" id="copyBtn">Copiar chave</button>
+        <button class="copy-btn" id="snippetBtn">Copiar exemplo Python</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><span class="github-mark">◉</span><span>Nandox AI Cloud</span><b>•</b><span>Powered by GitHub Actions</span></div>
+    <div class="footer-slashes">///</div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+      <h3 id="modalTitle">Configurações</h3>
+      <p id="modalDescription">Ajuste as opções da API.</p>
+      <div id="modalContent"></div>
+      <button class="modal-save" id="modalSave">Salvar alterações</button>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
