@@ -8,7 +8,25 @@ export MODEL_NAME="${MODEL_FILE%.gguf}"
 python -m pip install -q huggingface_hub fastapi uvicorn httpx
 
 mkdir -p dl llama models
-gh release download --repo ggml-org/llama.cpp --pattern '*bin-ubuntu-x64*' --dir dl
+# Busca a release mais recente que realmente possui o binário Ubuntu x64
+TAG=$(gh api repos/ggml-org/llama.cpp/releases?per_page=30 --jq '.[] | select(any(.assets[]?; .name | test("-bin-ubuntu-x64\\.tar\\.gz$"))) | .tag_name' | head -n 1)
+
+if [ -z "$TAG" ]; then
+  echo "ERRO: Nenhuma release com binário Ubuntu x64 encontrada."
+  exit 1
+fi
+
+ASSET=$(gh release view "$TAG" --repo ggml-org/llama.cpp --json assets --jq '.assets[].name' | grep -E 'bin-ubuntu-x64\\.tar\\.gz$' | head -n 1)
+
+if [ -z "$ASSET" ]; then
+  echo "ERRO: Release $TAG não possui o arquivo esperado."
+  exit 1
+fi
+
+echo "Release selecionada: $TAG"
+echo "Binário selecionado: $ASSET"
+
+gh release download "$TAG" --repo ggml-org/llama.cpp --pattern "$ASSET" --dir dl
 for f in dl/*; do
   case "$f" in
     *.zip) unzip -q "$f" -d llama ;;
